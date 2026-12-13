@@ -455,7 +455,7 @@ details.how p.pr{color:var(--status);font-weight:500}
     }
     delete x.v; return x;
   }
-  function targetKg(ex) { var m = /(\d+(?:\.\d+)?)\s*kg/i.exec(ex.target || ''); return m ? m[1] : ''; }
+  function targetKg(ex) { if (/^\s*(bodyweight|bw)\b/i.test(ex.target || '')) return ''; var m = /(\d+(?:\.\d+)?)\s*kg/i.exec(ex.target || ''); return m ? m[1] : ''; }
   function defaultKg(st, ex, i, j) { for (var k = j - 1; k >= 0; k--) { if (st.ex[i][k].w) return st.ex[i][k].w; } return targetKg(ex); }
   function fmtSet(x) { var w = String(x.w || '').trim(), r = String(x.r || '').trim(); if (r) return (w || 'BW') + '×' + r; if (w) return w + (x.d ? '×?' : ''); return x.d ? '✓' : ''; }
   function normVal(v) { return String(v || '').trim().replace(/\s*[xX*]\s*/g, '×').replace(/\s*×\s*/g, '×'); }
